@@ -1,0 +1,46 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+# Contributing — android_manifest_milletwifi
+
+<a id="english"></a>
+## English
+
+## How to contribute
+
+Submit changes as pull requests to the GitHub repository (`github.com/mohammed-abdelghani/android_manifest_milletwifi`), targeting `lineage-18.1`.
+
+## Change guidelines
+
+- Keep `default.xml` well-formed XML; verify with `python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse("default.xml")'` (and the same for `snippets/lineage.xml`).
+- Project entries need `path`, `name`, and where applicable `remote`, `revision`, `groups`, `clone-depth`, `copyfile`/`linkfile` children.
+- The milletwifi section lives at the end of `default.xml`; keep device-tree/kernel/vendor entries together.
+- Do not pin projects to untested revisions; prefer upstream LineageOS/AOSP branches.
+
+## Commit style
+
+Follow the existing history: short imperative subjects such as `manifest: LineageOS 18.1 for milletwifi`.
+
+---
+
+<a id="arabic"></a>
+
+<div dir="rtl" lang="ar">
+
+## العربية
+
+## كيفية المساهمة
+
+قدّم التغييرات كطلبات سحب إلى مستودع GitHub (`github.com/mohammed-abdelghani/android_manifest_milletwifi`) مستهدفًا `lineage-18.1`.
+
+## إرشادات التغيير
+
+- حافظ على أن `default.xml` ملف XML سليم البنية؛ تحقق عبر `python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse("default.xml")'` (‏والأمر نفسه لـ `snippets/lineage.xml`).
+- تحتاج مدخلات المشاريع إلى `path` و`name` وحيثما ينطبق `remote` و`revision` و`groups` و`clone-depth` وعناصر `copyfile`/`linkfile` الفرعية.
+- قسم milletwifi يقع في نهاية `default.xml`؛ أبقِ مدخلات شجرة الجهاز/النواة/المورد معًا.
+- لا تثبّت المشاريع على مراجعات غير مختبرة؛ فضّل فروع LineageOS/AOSP المنبعية.
+
+## أسلوب الالتزامات
+
+اتبع السجل الحالي: عناوين أمرية قصيرة مثل `manifest: LineageOS 18.1 for milletwifi`.
+
+</div>
