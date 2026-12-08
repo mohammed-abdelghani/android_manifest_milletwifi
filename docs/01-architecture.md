@@ -27,7 +27,7 @@ The `<default>` element sets `revision="refs/heads/lineage-18.1"`, `remote="gith
 
 ## Project groups
 
-`default.xml` mixes AOSP projects (`remote="aosp"`), /e/OS GitHub/GitLab repositories (`remote="crdroid"`/`e"`, `name="e/os/..."`), LineageOS mirror projects left in place from the upstream manifest, and Qualcomm CAF groups. `snippets/eos.xml` and `snippets/lineage.xml` override or extend platform paths; `snippets/milletwifi.xml` adds the device set.
+`default.xml` mixes AOSP projects (`remote="aosp"`), /e/OS GitHub/GitLab repositories (`remote="github"`/`e"`, `name="e/os/..."`), LineageOS mirror projects left in place from the upstream manifest, and Qualcomm CAF groups. `snippets/eos.xml` and `snippets/lineage.xml` override or extend platform paths; `snippets/milletwifi.xml` adds the device set.
 
 ## Milletwifi section (`snippets/milletwifi.xml`)
 
@@ -81,7 +81,7 @@ All four XML files were parsed successfully with Python's `xml.dom.minidom`. Pro
 
 ## مجموعات المشاريع
 
-يمزج `default.xml` مشاريع AOSP (`remote="aosp"`) ومستودعات /e/OS على GitHub/GitLab (`remote="crdroid"`/`e"`، `name="e/os/..."`) ومشاريع مرايا LineageOS المتبقية من manifest المنبع ومجموعات Qualcomm CAF. وتتجاوز `snippets/eos.xml` و`snippets/lineage.xml` مسارات المنصة أو توسّعها؛ وتضيف `snippets/milletwifi.xml` مجموعة الأجهزة.
+يمزج `default.xml` مشاريع AOSP (`remote="aosp"`) ومستودعات /e/OS على GitHub/GitLab (`remote="github"`/`e"`، `name="e/os/..."`) ومشاريع مرايا LineageOS المتبقية من manifest المنبع ومجموعات Qualcomm CAF. وتتجاوز `snippets/eos.xml` و`snippets/lineage.xml` مسارات المنصة أو توسّعها؛ وتضيف `snippets/milletwifi.xml` مجموعة الأجهزة.
 
 ## قسم milletwifi (`snippets/milletwifi.xml`)
 
