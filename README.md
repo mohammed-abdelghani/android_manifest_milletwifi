@@ -5,7 +5,7 @@
 <a id="english"></a>
 ## English
 
-Repo manifest for building crDroid 11 on the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi).
+Repo manifest for building Pixel Experience Plus on the Samsung Galaxy Tab 4 8.0 Wi-Fi (milletwifi).
 
 [العربية](#arabic)
 
@@ -13,20 +13,20 @@ Repo manifest for building crDroid 11 on the Samsung Galaxy Tab 4 8.0 Wi-Fi (mil
 
 ## Overview
 
-This repository contains the `repo`-tool manifest for a crDroid 11 (Android 11) source tree for `milletwifi`. `default.xml` mirrors the upstream crDroid 11.0 manifest and appends `snippets/milletwifi.xml`, which pulls the Samsung device trees, the milletwifi kernel, and the vendor repositories from `github.com/mohammed-abdelghani` on their `crdroid-11` branches, plus the hardware-support dependencies from the LineageOS mirrors.
+This repository contains the `repo`-tool manifest for a Pixel Experience Plus (Android 11) source tree for `milletwifi`. `default.xml` mirrors the upstream Pixel Experience Plus manifest and appends `snippets/milletwifi.xml`, which pulls the Samsung device trees, the milletwifi kernel, and the vendor repositories from `github.com/mohammed-abdelghani` on their `pe-11` branches, plus the hardware-support dependencies from the LineageOS mirrors.
 
 Other branches carry the other ROM manifests: `main` is the generic Android manifest and `lineage-18.1` is the LineageOS 18.1 manifest.
 
 ## Status and verification scope
 
-- Verified in this repository: all four XML files parse cleanly (`python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse(...)'`) and the milletwifi projects are pinned to `refs/heads/crdroid-11`.
-- Not verified: `repo init`/`repo sync` (the `repo` tool is not installed on the documentation machine), resolution of the crDroid remotes at sync time, and any build. No hardware was attached.
+- Verified in this repository: all four XML files parse cleanly (`python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse(...)'`) and the milletwifi projects are pinned to `refs/heads/pe-11`.
+- Not verified: `repo init`/`repo sync` (the `repo` tool is not installed on the documentation machine), resolution of the Pixel Experience Plus remotes at sync time, and any build. No hardware was attached.
 
 ## Features
 
-- crDroid 11 platform sources via the `crdroid` and `crdroid-gitlab` remotes (crDroid's own repositories at `11.0`).
-- LineageOS 18.1 base projects via `snippets/lineage.xml`, matching crDroid 11's upstream base.
-- Milletwifi device set on `crdroid-11` branches: device trees, kernel, and vendor repositories.
+- Pixel Experience Plus platform sources via the `github` and `gitlab` remotes (Pixel Experience Plus's own repositories at `11.0`).
+- LineageOS 18.1 base projects via `snippets/lineage.xml`, matching Pixel Experience Plus's upstream base.
+- Milletwifi device set on `pe-11` branches: device trees, kernel, and vendor repositories.
 - Hardware support dependencies (`msm8226-common`, `qcom-common`, `hardware/samsung`, `timekeep`) pinned to their `lineage-18.1` branches.
 
 See [docs/01-architecture.md](docs/01-architecture.md) for the manifest structure.
@@ -35,8 +35,8 @@ See [docs/01-architecture.md](docs/01-architecture.md) for the manifest structur
 
 ```mermaid
 flowchart LR
-    RI["repo init -u this manifest -b crdroid-11"] --> ST["synced source tree<br/>(crDroid + device set)"]
-    ST --> LG["lunch crdroid_milletwifi"]
+    RI["repo init -u this manifest -b pe-11"] --> ST["synced source tree<br/>(Pixel Experience Plus + device set)"]
+    ST --> LG["lunch aosp_milletwifi"]
     LG --> D["device/samsung/milletwifi*"]
     LG --> K["kernel/milletwifi"]
     LG --> V["vendor/samsung/milletwifi*"]
@@ -46,26 +46,26 @@ flowchart LR
 
 | Device (codename / model) | SoC | Architecture | DTS file (kernel repo) | defconfig (kernel repo) | UART / console | Storage | Build verified | Runtime verified | Hardware status |
 | ------------------------- | --- | ------------ | ---------------------- | ----------------------- | -------------- | ------- | -------------- | ---------------- | --------------- |
-| milletwifi / SM-T330 (Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` | `arch/arm/configs/crdroid_milletwifi_defconfig` | Not documented | eMMC | No — sync not run | No | Not tested |
+| milletwifi / SM-T330 (Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` | `arch/arm/configs/aosp_milletwifi_defconfig` | Not documented | eMMC | No — sync not run | No | Not tested |
 
 ## Getting started
 
 Requires the `repo` tool and `git`:
 
 ```bash
-repo init -u https://github.com/mohammed-abdelghani/android_manifest_milletwifi.git -b crdroid-11
+repo init -u https://github.com/mohammed-abdelghani/android_manifest_milletwifi.git -b pe-11
 repo sync -j$(nproc)
 ```
 
-These commands were not executed in this environment (`repo` is not installed). After syncing, extract vendor blobs with `device/samsung/milletwifi/extract-files.sh` and build the `crdroid_milletwifi` target per the [Android source build documentation](https://source.android.com/docs/setup/build/building).
+These commands were not executed in this environment (`repo` is not installed). After syncing, extract vendor blobs with `device/samsung/milletwifi/extract-files.sh` and build the `aosp_milletwifi` target per the [Android source build documentation](https://source.android.com/docs/setup/build/building).
 
 ## Repository layout
 
 ```
 android_manifest_milletwifi/
-├── default.xml              # crDroid 11 manifest + milletwifi include
+├── default.xml              # Pixel Experience Plus manifest + milletwifi include
 ├── snippets/
-│   ├── crdroid.xml          # crDroid platform overrides
+│   ├── pixel.xml          # Pixel Experience Plus platform overrides
 │   ├── lineage.xml          # LineageOS 18.1 base additions
 │   └── milletwifi.xml       # milletwifi device set
 ├── docs/                    # project documentation
@@ -81,7 +81,7 @@ Add or pin projects in `snippets/milletwifi.xml`; keep the milletwifi section gr
 - `repo sync` was not executed; the full tree set is large and requires substantial disk space.
 - The `github` remote uses a relative fetch (`..`), which resolves against this repository's URL on GitHub; cloning the manifest elsewhere requires adjusting the fetch URL.
 - The hardware-support dependencies are only published on `lineage-18.1` branches upstream; they are pinned explicitly in `snippets/milletwifi.xml`.
-- Whether the resulting tree builds a bootable crDroid 11 image for `milletwifi` is unverified; the device trees derive from the LineageOS 18.1 port.
+- Whether the resulting tree builds a bootable Pixel Experience Plus image for `milletwifi` is unverified; the device trees derive from the LineageOS 18.1 port.
 
 ## Safety and disclaimer
 
@@ -101,11 +101,11 @@ Contributions are submitted as pull requests to the GitHub repository (`github.c
 
 ## License
 
-The manifest XML files carry no license headers; this documentation is provided under Apache-2.0, consistent with the upstream crDroid manifest convention. The projects listed in the manifest carry their own licenses.
+The manifest XML files carry no license headers; this documentation is provided under Apache-2.0, consistent with the upstream Pixel Experience Plus manifest convention. The projects listed in the manifest carry their own licenses.
 
 ## Credits
 
-crDroid for the base manifest structure and platform repositories; LineageOS for the 18.1 base the port derives from; the milletwifi device repositories for the device-specific projects.
+Pixel Experience Plus for the base manifest structure and platform repositories; LineageOS for the 18.1 base the port derives from; the milletwifi device repositories for the device-specific projects.
 
 ---
 
@@ -115,26 +115,26 @@ crDroid for the base manifest structure and platform repositories; LineageOS for
 
 ## العربية
 
-ملف manifest لأداة `repo` لبناء crDroid 11 على Samsung Galaxy Tab 4 8.0 Wi-Fi (‏milletwifi‏).
+ملف manifest لأداة `repo` لبناء Pixel Experience Plus على Samsung Galaxy Tab 4 8.0 Wi-Fi (‏milletwifi‏).
 
 [English](#english)
 
 ## نظرة عامة
 
-يحتوي هذا المستودع على ملف manifest لأداة `repo` لشجرة مصدر crDroid 11 (أندرويد 11) لـ `milletwifi`. يعكس `default.xml` ملف manifest الخاص بـ crDroid 11.0 في المنبع ثم يُلحق `snippets/milletwifi.xml` الذي يسحب أشجار أجهزة Samsung ومستودع نواة milletwifi ومستودعات المورد من `github.com/mohammed-abdelghani` على فروع `crdroid-11`، إضافة إلى تبعيات دعم العتاد من مرايا LineageOS.
+يحتوي هذا المستودع على ملف manifest لأداة `repo` لشجرة مصدر Pixel Experience Plus (أندرويد 11) لـ `milletwifi`. يعكس `default.xml` ملف manifest الخاص بـ Pixel Experience Plus في المنبع ثم يُلحق `snippets/milletwifi.xml` الذي يسحب أشجار أجهزة Samsung ومستودع نواة milletwifi ومستودعات المورد من `github.com/mohammed-abdelghani` على فروع `pe-11`، إضافة إلى تبعيات دعم العتاد من مرايا LineageOS.
 
 وتوجد manifests لأنظمة ROM أخرى على فروع مستقلة: فرع `main` هو الـ manifest العام لأندرويد، وفرع `lineage-18.1` هو manifest الخاص بـ LineageOS 18.1.
 
 ## حالة المشروع ونطاق التحقق
 
-- تم التحقق في هذا المستودع: أن ملفات XML الأربعة تُحلَّل بنجاح (`python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse(...)'`) وأن مشاريع milletwifi مثبتة على `refs/heads/crdroid-11`.
-- لم يتم التحقق من: `repo init`/`repo sync` (‏أداة `repo` غير مثبتة على جهاز التوثيق)، وحلّ أجهزة crDroid البعيدة وقت المزامنة، وأي بناء. لم يُوصَل عتاد.
+- تم التحقق في هذا المستودع: أن ملفات XML الأربعة تُحلَّل بنجاح (`python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse(...)'`) وأن مشاريع milletwifi مثبتة على `refs/heads/pe-11`.
+- لم يتم التحقق من: `repo init`/`repo sync` (‏أداة `repo` غير مثبتة على جهاز التوثيق)، وحلّ أجهزة Pixel Experience Plus البعيدة وقت المزامنة، وأي بناء. لم يُوصَل عتاد.
 
 ## المزايا
 
-- مصادر منصة crDroid 11 عبر الجهازين `crdroid` و`crdroid-gitlab` (‏مستودعات crDroid على `11.0`).
-- مشاريع قاعدة LineageOS 18.1 عبر `snippets/lineage.xml`، بما يطابق قاعدة crDroid 11 في المنبع.
-- مجموعة أجهزة milletwifi على فروع `crdroid-11`: أشجار الأجهزة والنواة ومستودعات المورد.
+- مصادر منصة Pixel Experience Plus عبر الجهازين `github` و`gitlab` (‏مستودعات Pixel Experience Plus على `11.0`).
+- مشاريع قاعدة LineageOS 18.1 عبر `snippets/lineage.xml`، بما يطابق قاعدة Pixel Experience Plus في المنبع.
+- مجموعة أجهزة milletwifi على فروع `pe-11`: أشجار الأجهزة والنواة ومستودعات المورد.
 - تبعيات دعم العتاد (`msm8226-common` و`qcom-common` و`hardware/samsung` و`timekeep`) مثبتة على فروع `lineage-18.1`.
 
 راجع [docs/01-architecture.md](docs/01-architecture.md) لهيكل الـ manifest.
@@ -144,7 +144,7 @@ crDroid for the base manifest structure and platform repositories; LineageOS for
 ```
 +---------------------+        +--------------------------+        +----------------------+
 | repo init -u <this> | -----> | synced source tree       | -----> | lunch                |
-|   -b crdroid-11     |        | (crDroid + device set)   |        | crdroid_milletwifi   |
+|   -b pe-11     |        | (Pixel Experience Plus + device set)   |        | aosp_milletwifi   |
 +---------------------+        +--------------------------+        +----------+-----------+
                                                                             |
                                               +-----------------------------+-----------------------------+
@@ -159,26 +159,26 @@ crDroid for the base manifest structure and platform repositories; LineageOS for
 
 | الجهاز (الاسم الرمزي / الطراز) | المعالج | المعمارية | ملف DTS (مستودع النواة) | defconfig (مستودع النواة) | UART / وحدة التحكم | التخزين | التحقق من البناء | التحقق من التشغيل | حالة العتاد الفعلي |
 | ----------------------------- | ------ | --------- | ---------------------- | ------------------------ | ------------------ | ------- | ---------------- | ----------------- | ----------------- |
-| milletwifi / SM-T330 (‏Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` | `arch/arm/configs/crdroid_milletwifi_defconfig` | غير موثّق | eMMC | لا — المزامنة لم تُنفَّذ | لا | لم يُختبر |
+| milletwifi / SM-T330 (‏Tab 4 8.0 Wi-Fi) | Qualcomm MSM8226 (Snapdragon 400) | ARM | `arch/arm/boot/dts/msm8226/msm8226-sec-milletwifieur-r00.dts` | `arch/arm/configs/aosp_milletwifi_defconfig` | غير موثّق | eMMC | لا — المزامنة لم تُنفَّذ | لا | لم يُختبر |
 
 ## البدء السريع
 
 يتطلب الأمر أداة `repo` و`git`:
 
 ```bash
-repo init -u https://github.com/mohammed-abdelghani/android_manifest_milletwifi.git -b crdroid-11
+repo init -u https://github.com/mohammed-abdelghani/android_manifest_milletwifi.git -b pe-11
 repo sync -j$(nproc)
 ```
 
-لم تُنفَّذ هذه الأوامر في هذه البيئة (`repo` غير مثبتة). وبعد المزامنة، استخرج ملفات المورد عبر `device/samsung/milletwifi/extract-files.sh` وابنِ هدف `crdroid_milletwifi` وفق [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building).
+لم تُنفَّذ هذه الأوامر في هذه البيئة (`repo` غير مثبتة). وبعد المزامنة، استخرج ملفات المورد عبر `device/samsung/milletwifi/extract-files.sh` وابنِ هدف `aosp_milletwifi` وفق [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building).
 
 ## هيكل المستودع
 
 ```
 android_manifest_milletwifi/
-├── default.xml              # manifest الخاص بـ crDroid 11 + تضمين milletwifi
+├── default.xml              # manifest الخاص بـ Pixel Experience Plus + تضمين milletwifi
 ├── snippets/
-│   ├── crdroid.xml          # تجاوزات منصة crDroid
+│   ├── pixel.xml          # تجاوزات منصة Pixel Experience Plus
 │   ├── lineage.xml          # إضافات قاعدة LineageOS 18.1
 │   └── milletwifi.xml       # مجموعة أجهزة milletwifi
 ├── docs/                    # وثائق المشروع
@@ -194,7 +194,7 @@ android_manifest_milletwifi/
 - لم تُنفَّذ `repo sync`؛ فشجرة المشاريع الكاملة كبيرة وتتطلب مساحة قرص كبيرة.
 - يستخدم الجهاز البعيد `github` جلبًا نسبيًا (`..`) يُحَل بالنسبة إلى رابط هذا المستودع على GitHub؛ والاستنساخ من مكان آخر يتطلب تعديل رابط الجلب.
 - تبعيات دعم العتاد منشورة على فروع `lineage-18.1` فقط في المنبع؛ وهي مثبتة صراحة في `snippets/milletwifi.xml`.
-- لم يُتحقق مما إذا كانت الشجرة الناتجة تبني صورة crDroid 11 قابلة للإقلاع لـ `milletwifi`؛ فأشجار الأجهزة مشتقة من نقل LineageOS 18.1.
+- لم يُتحقق مما إذا كانت الشجرة الناتجة تبني صورة Pixel Experience Plus قابلة للإقلاع لـ `milletwifi`؛ فأشجار الأجهزة مشتقة من نقل LineageOS 18.1.
 
 ## السلامة وإخلاء المسؤولية
 
@@ -214,10 +214,10 @@ android_manifest_milletwifi/
 
 ## الترخيص
 
-ملفات manifest XML بلا ترويسات ترخيص؛ وتُقدَّم هذه الوثائق بموجب Apache-2.0، اتساقًا مع اصطلاح manifest الخاص بـ crDroid في المنبع. والمشاريع المدرجة في الـ manifest تحمل تراخيصها الخاصة.
+ملفات manifest XML بلا ترويسات ترخيص؛ وتُقدَّم هذه الوثائق بموجب Apache-2.0، اتساقًا مع اصطلاح manifest الخاص بـ Pixel Experience Plus في المنبع. والمشاريع المدرجة في الـ manifest تحمل تراخيصها الخاصة.
 
 ## الاعتمادات
 
-crDroid لبنية الـ manifest الأساسية ومستودعات المنصة؛ وLineageOS للقاعدة 18.1 التي يُشتق منها النقل؛ ومستودعات أجهزة milletwifi للمشاريع الخاصة بالجهاز.
+Pixel Experience Plus لبنية الـ manifest الأساسية ومستودعات المنصة؛ وLineageOS للقاعدة 18.1 التي يُشتق منها النقل؛ ومستودعات أجهزة milletwifi للمشاريع الخاصة بالجهاز.
 
 </div>
