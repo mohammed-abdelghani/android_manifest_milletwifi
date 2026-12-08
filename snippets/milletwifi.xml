@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
 
-  <!-- milletwifi (Samsung Galaxy Tab 4 8.0) device trees for crDroid 11 -->
+  <!-- milletwifi (Samsung Galaxy Tab 4 8.0) device trees for Evolution X -->
 
   <!-- Hardware support dependencies (published on LineageOS mirrors) -->
-  <project path="device/samsung/msm8226-common" name="LineageOS/android_device_samsung_msm8226-common" remote="los" revision="refs/heads/lineage-18.1" />
-  <project path="device/samsung/qcom-common" name="LineageOS/android_device_samsung_qcom-common" remote="los" revision="refs/heads/lineage-18.1" />
-  <project path="hardware/samsung" name="LineageOS/android_hardware_samsung" remote="los" revision="refs/heads/lineage-18.1" />
-  <project path="hardware/sony/timekeep" name="LineageOS/android_hardware_sony_timekeep" remote="los" revision="refs/heads/lineage-18.1" />
+  <project path="device/samsung/msm8226-common" name="LineageOS/android_device_samsung_msm8226-common" remote="github" revision="refs/heads/lineage-18.1" />
+  <project path="device/samsung/qcom-common" name="LineageOS/android_device_samsung_qcom-common" remote="github" revision="refs/heads/lineage-18.1" />
+  <project path="hardware/samsung" name="LineageOS/android_hardware_samsung" remote="github" revision="refs/heads/lineage-18.1" />
+  <project path="hardware/sony/timekeep" name="LineageOS/android_hardware_sony_timekeep" remote="github" revision="refs/heads/lineage-18.1" />
 
-  <!-- milletwifi device set (crdroid-11 branches) -->
-  <project path="device/samsung/milletwifi" name="android_device_samsung_milletwifi" revision="refs/heads/crdroid-11" />
-  <project path="device/samsung/milletwifi-common" name="android_device_samsung_milletwifi-common" revision="refs/heads/crdroid-11" />
-  <project path="kernel" name="android_kernel_samsung_milletwifi" revision="refs/heads/crdroid-11" />
-  <project path="vendor/samsung/milletwifi" name="android_vendor_samsung_milletwifi" revision="refs/heads/crdroid-11" />
-  <project path="vendor/samsung/milletwifi-common" name="android_vendor_samsung_milletwifi-common" revision="refs/heads/crdroid-11" />
+  <!-- milletwifi device set (evox-11 branches) -->
+  <project path="device/samsung/milletwifi" name="mohammed-abdelghani/android_device_samsung_milletwifi" remote="github" revision="refs/heads/evox-11" />
+  <project path="device/samsung/milletwifi-common" name="mohammed-abdelghani/android_device_samsung_milletwifi-common" remote="github" revision="refs/heads/evox-11" />
+  <project path="kernel" name="mohammed-abdelghani/android_kernel_samsung_milletwifi" remote="github" revision="refs/heads/evox-11" />
+  <project path="vendor/samsung/milletwifi" name="mohammed-abdelghani/android_vendor_samsung_milletwifi" remote="github" revision="refs/heads/evox-11" />
+  <project path="vendor/samsung/milletwifi-common" name="mohammed-abdelghani/android_vendor_samsung_milletwifi-common" remote="github" revision="refs/heads/evox-11" />
 
 </manifest>

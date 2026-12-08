@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+
+  <!-- Evolution X platform overrides (reconstructed for the milletwifi port).
+       Upstream Evolution-X no longer publishes Android 11/10 manifest branches;
+       project revisions track the remote defaults and may need adjustment. -->
+
+  <remote name="evox" fetch="https://github.com/Evolution-X" />
+
+  <project path="vendor/evolution" name="Evolution-X/vendor_evolution" remote="evox" />
+  <project path="vendor/evolution/commons" name="Evolution-X/vendor_extras" remote="evox" />
+  <project path="device/evolution/sepolicy" name="Evolution-X/device_evolution_sepolicy" remote="evox" />
+  <project path="packages/apps/Evolver" name="Evolution-X/packages_apps_Evolver" remote="evox" />
+  <project path="packages/apps/Launcher3" name="Evolution-X/packages_apps_Launcher3" remote="evox" />
+  <project path="packages/apps/Updater" name="Evolution-X/packages_apps_Updater" remote="evox" />
+  <project path="packages/apps/Pif" name="Evolution-X/packages_apps_Pif" remote="evox" />
+  <project path="packages/apps/EvoEgg" name="Evolution-X/packages_apps_EvoEgg" remote="evox" />
+  <project path="packages/apps/LineageParts" name="Evolution-X/packages_apps_LineageParts" remote="evox" />
+  <project path="packages/apps/Settings" name="Evolution-X/packages_apps_Settings" remote="evox" />
+  <project path="packages/apps/FaceUnlock" name="Evolution-X/packages_apps_FaceUnlock" remote="evox" />
+  <project path="packages/apps/Backgrounds" name="Evolution-X/packages_apps_Backgrounds" remote="evox" />
+  <project path="packages/apps/SystemUIFlagFlipper" name="Evolution-X/packages_apps_SystemUIFlagFlipper" remote="evox" />
+  <project path="frameworks/base" name="Evolution-X/frameworks_av" remote="evox" />
+  <project path="frameworks/native" name="Evolution-X/frameworks_native" remote="evox" />
+  <project path="frameworks/opt/telephony" name="Evolution-X/frameworks_opt_telephony" remote="evox" />
+  <project path="system/core" name="Evolution-X/system_core" remote="evox" />
+  <project path="bionic" name="Evolution-X/bionic" remote="evox" />
+  <project path="build" name="Evolution-X/build" remote="evox" />
+  <project path="build/soong" name="Evolution-X/build_soong" remote="evox" />
+  <project path="OTA" name="Evolution-X/OTA" remote="evox" />
+  <project path="vendor/certification" name="Evolution-X/vendor_certification" remote="evox" />
+  <project path="vendor/pixel-framework" name="Evolution-X/vendor_pixel-framework" remote="evox" />
+  <project path="vendor/pixel-style" name="Evolution-X/vendor_pixel-style" remote="evox" />
+  <project path="vendor/gms" name="Evolution-X/vendor_gms" remote="evox" />
+  <project path="external/piex" name="Evolution-X/external_piex" remote="evox" />
+  <project path="system/libhwbinder" name="Evolution-X/system_libhwbinder" remote="evox" />
+  <project path="packages/modules/Connectivity" name="Evolution-X/packages_modules_Connectivity" remote="evox" />
+  <project path="lineage-sdk" name="Evolution-X/lineage-sdk" remote="evox" />
+
+</manifest>
