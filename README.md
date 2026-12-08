@@ -33,18 +33,13 @@ See [docs/01-architecture.md](docs/01-architecture.md) for the manifest structur
 
 ## Architecture
 
-```
-+---------------------+        +--------------------------+        +----------------------+
-| repo init -u <this> | -----> | synced source tree       | -----> | lunch                |
-|   -b crdroid-11     |        | (crDroid + device set)   |        | crdroid_milletwifi   |
-+---------------------+        +--------------------------+        +----------+-----------+
-                                                                            |
-                                              +-----------------------------+-----------------------------+
-                                              |                             |                             |
-                                     +--------v---------+          +--------v---------+          +--------v---------+
-                                     | device/samsung/  |          | kernel/          |          | vendor/samsung/  |
-                                     | milletwifi*      |          | milletwifi       |          | milletwifi*     |
-                                     +------------------+          +------------------+          +------------------+
+```mermaid
+flowchart LR
+    RI["repo init -u this manifest -b crdroid-11"] --> ST["synced source tree<br/>(crDroid + device set)"]
+    ST --> LG["lunch crdroid_milletwifi"]
+    LG --> D["device/samsung/milletwifi*"]
+    LG --> K["kernel/milletwifi"]
+    LG --> V["vendor/samsung/milletwifi*"]
 ```
 
 ## Devices
