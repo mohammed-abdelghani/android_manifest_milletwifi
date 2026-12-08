@@ -33,18 +33,13 @@ See [docs/01-architecture.md](docs/01-architecture.md) for the manifest structur
 
 ## Architecture
 
-```
-+---------------------+        +--------------------------+        +----------------------+
-| repo init -u <this> | -----> | synced source tree       | -----> | breakfast            |
-|   -b lineage-18.1   |        | (735+145 projects)       |        | lineage_milletwifi    |
-+---------------------+        +--------------------------+        +----------+-----------+
-                                                                            |
-                                              +-----------------------------+-----------------------------+
-                                              |                             |                             |
-                                     +--------v---------+          +--------v---------+          +--------v---------+
-                                     | device/samsung/  |          | kernel/          |          | vendor/samsung/  |
-                                     | milletwifi*      |          | milletwifi       |          | milletwifi*     |
-                                     +------------------+          +------------------+          +------------------+
+```mermaid
+flowchart LR
+    RI["repo init -u this manifest -b lineage-18.1"] --> ST["synced source tree<br/>(735+145 projects)"]
+    ST --> LG["breakfast lineage_milletwifi"]
+    LG --> D["device/samsung/milletwifi*"]
+    LG --> K["kernel/milletwifi"]
+    LG --> V["vendor/samsung/milletwifi*"]
 ```
 
 ## Devices
