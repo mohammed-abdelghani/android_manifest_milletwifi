@@ -27,7 +27,7 @@ The `<default>` element sets `revision="refs/heads/lineage-18.1"`, `remote="gith
 
 ## Project groups
 
-`default.xml` mixes AOSP projects (`remote="aosp"`), Pixel Experience Plus GitHub/GitLab repositories (`remote="crdroid"`/`gitlab"`, `name="PixelExperience/..."`), LineageOS mirror projects left in place from the upstream manifest, and Qualcomm CAF groups. `snippets/pixel.xml` and `snippets/lineage.xml` override or extend platform paths; `snippets/milletwifi.xml` adds the device set.
+`default.xml` mixes AOSP projects (`remote="aosp"`), Pixel Experience Plus GitHub/GitLab repositories (`remote="github"`/`gitlab"`, `name="PixelExperience/..."`), LineageOS mirror projects left in place from the upstream manifest, and Qualcomm CAF groups. `snippets/pixel.xml` and `snippets/lineage.xml` override or extend platform paths; `snippets/milletwifi.xml` adds the device set.
 
 ## Milletwifi section (`snippets/milletwifi.xml`)
 
@@ -81,7 +81,7 @@ All four XML files were parsed successfully with Python's `xml.dom.minidom`. Pro
 
 ## مجموعات المشاريع
 
-يمزج `default.xml` مشاريع AOSP (`remote="aosp"`) ومستودعات Pixel Experience Plus على GitHub/GitLab (`remote="crdroid"`/`gitlab"`، `name="PixelExperience/..."`) ومشاريع مرايا LineageOS المتبقية من manifest المنبع ومجموعات Qualcomm CAF. وتتجاوز `snippets/pixel.xml` و`snippets/lineage.xml` مسارات المنصة أو توسّعها؛ وتضيف `snippets/milletwifi.xml` مجموعة الأجهزة.
+يمزج `default.xml` مشاريع AOSP (`remote="aosp"`) ومستودعات Pixel Experience Plus على GitHub/GitLab (`remote="github"`/`gitlab"`، `name="PixelExperience/..."`) ومشاريع مرايا LineageOS المتبقية من manifest المنبع ومجموعات Qualcomm CAF. وتتجاوز `snippets/pixel.xml` و`snippets/lineage.xml` مسارات المنصة أو توسّعها؛ وتضيف `snippets/milletwifi.xml` مجموعة الأجهزة.
 
 ## قسم milletwifi (`snippets/milletwifi.xml`)
 
